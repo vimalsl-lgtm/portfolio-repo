@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMAL S L | Software Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <nav class="titanium-nav">
+        <div class="logo">VIMAL S L</div>
+        <div class="nav-links">
+            <a href="#home">Overview</a>
+            <a href="#expertise">Capabilities</a>
+            <a href="#certifications">Credentials</a>
+            <a href="#contact" class="nav-btn">Connect</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="home" class="hero section">
+            <div class="hero-content text-center">
+                <h1 class="hero-title">Pro-level engineering.<br><span class="gradient-text">Absolute precision.</span></h1>
+                <p class="hero-subtitle">Architecting scalable backends and fluid, pixel-perfect frontends with uncompromising attention to detail.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn primary-btn">Initiate Project</a>
+                    <a href="#expertise" class="btn secondary-btn">Discover More</a>
+                </div>
+            </div>
+            
+            <div class="glass-card hero-showcase">
+                <div class="showcase-content">
+                    <h3>System Status: <span class="status-dot"></span> Online</h3>
+                    <p>Current Focus: High-performance cloud infrastructure and modern UI/UX architecture.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise" class="section">
+            <h2 class="section-heading text-center">Core Capabilities.</h2>
+            <div class="grid-3">
+                <div class="glass-card feature-card">
+                    <div class="icon">✨</div>
+                    <h3>Fluid Interfaces</h3>
+                    <p>Building seamless, hardware-accelerated user experiences that feel incredibly natural and responsive on any device.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Optimized Architecture</h3>
+                    <p>Designing zero-latency backend systems using Node.js and advanced caching strategies for instantaneous data delivery.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Implementing bank-grade encryption, secure authentication flows, and impenetrable database structures.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications" class="section">
+            <h2 class="section-heading text-center">Verified Credentials.</h2>
+            <p class="section-subheading text-center">Hover to interact with the archive.</p>
+            
+            <div class="cert-grid">
+                <div class="cert-card"><img src="images/cert1.jpg" alt="Certificate 1" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+I'"></div>
+                <div class="cert-card"><img src="images/cert2.jpg" alt="Certificate 2" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+II'"></div>
+                <div class="cert-card"><img src="images/cert3.jpg" alt="Certificate 3" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+III'"></div>
+                <div class="cert-card"><img src="images/cert4.jpg" alt="Certificate 4" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+IV'"></div>
+                <div class="cert-card"><img src="images/cert5.jpg" alt="Certificate 5" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+V'"></div>
+                <div class="cert-card"><img src="images/cert6.jpg" alt="Certificate 6" onerror="this.src='https://via.placeholder.com/400x300/111111/ffffff?text=Credential+VI'"></div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="glass-card contact-wrapper">
+                <div class="contact-text">
+                    <h2>Let's build the extraordinary.</h2>
+                    <p>Open for visionary projects and architectural roles.</p>
+                </div>
+                <form id="contactForm" class="apple-form">
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label>Full Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label>Apple ID or Email</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" rows="4" required></textarea>
+                        <label>Message</label>
+                    </div>
+                    <button type="submit" class="btn primary-btn w-100">Send Transmission</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Authenticating...';
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                console.log("DATA:", data);
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                console.log("RESULT:", result);
+
+                if (response.ok && result.success) {
+                    alert('✅ Data securely transmitted to VIMAL S L.');
+                    e.target.reset();
+                } else {
+                    alert('❌ Transmission failed.');
+                    console.error("Backend error:", result);
+                }
+
+            } catch (error) {
+                console.error("FETCH ERROR:", error);
+                alert('Server Offline. Ensure Port 3010 is active.');
+            } finally {
+                btn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
